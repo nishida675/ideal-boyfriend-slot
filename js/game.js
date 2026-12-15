@@ -14,9 +14,9 @@
   const $ = (s) => document.querySelector(s);
 
   const ROUNDS = [
-    { cat: "looks",  part: "look",  label: "見た目", call: "見た目で選べ！" },
-    { cat: "jobs",   part: "job",   label: "職業",   call: "職業で選べ！" },
-    { cat: "traits", part: "trait", label: "性格",   call: "性格で選べ！" },
+    { cat: "looks",  part: "look",  label: "見た目", call: "見た目を選べ！" },
+    { cat: "jobs",   part: "job",   label: "職業",   call: "職業を選べ！" },
+    { cat: "traits", part: "trait", label: "性格",   call: "性格を選べ！" },
   ];
   const SHOUTS = ["結婚して！", "結婚してください！", "僕を選んで！", "一生守る！", "指輪あります！", "君しかいない！", "付き合って！"];
 

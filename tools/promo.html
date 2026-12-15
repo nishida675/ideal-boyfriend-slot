@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- X告知用の宣伝画像（promo.png, 1200x675）を作るためのページ。ブラウザで1200x675で開いてスクリーンショットを撮る。 -->
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:675px;overflow:hidden;position:relative;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:#fff;background:#140832}
+#bg{position:absolute;left:0;top:0;width:600px;height:675px;overflow:hidden}
+#bg svg{width:600px;height:1050px;position:absolute;top:-230px;left:0}
+.shadeL{position:absolute;left:0;top:0;width:600px;height:675px;background:linear-gradient(180deg,rgba(20,8,50,.45),rgba(20,8,50,.35) 60%,rgba(20,8,50,.7))}
+.panel{position:absolute;right:0;top:0;width:640px;height:675px;background:linear-gradient(90deg,rgba(20,8,50,0),#1c0b45 70px);}
+/* 求婚者の群れ */
+.crowd{position:absolute;left:0;top:0;width:600px;height:675px}
+.crowd svg{position:absolute}
+.girl{position:absolute;left:180px;bottom:-40px;width:240px;height:360px;filter:drop-shadow(0 0 18px rgba(255,61,139,.8))}
+.girl svg{width:100%;height:100%}
+.q{position:absolute;font-family:"Mochiy Pop One";color:#ffe14f;text-shadow:0 0 10px #ffb800,3px 3px 0 #2a1257}
+.shout{position:absolute;left:0;top:80px;width:600px;white-space:nowrap;text-align:center;font-family:"Mochiy Pop One";font-size:44px;line-height:1.15;transform:rotate(-6deg);
+ color:#fff;text-shadow:0 0 8px #fff,0 0 22px #ff3d8b,5px 5px 0 #2a1257}
+.sweat{position:absolute;left:400px;top:330px;font-size:46px;transform:rotate(12deg)}
+/* 右の文字 */
+.c{position:absolute;left:600px;top:50%;transform:translateY(-50%);width:570px;text-align:center}
+.sub{font-size:26px;color:#ff8fc0;text-shadow:0 0 12px #ff3d8b}
+h1{font-family:"Mochiy Pop One";font-weight:400;font-size:80px;line-height:1.08;transform:rotate(-3deg);margin:6px 0 22px;
+ text-shadow:0 0 8px #fff,0 0 24px #ff3d8b,0 0 48px #ff3d8b,6px 6px 0 #2a1257}
+h1 span{color:#ffe14f;text-shadow:0 0 8px #fff,0 0 24px #ffb800,6px 6px 0 #2a1257}
+.rules{display:flex;justify-content:center;gap:10px;margin-bottom:18px}
+.rules div{background:rgba(255,255,255,.08);border:2px solid rgba(255,143,192,.6);border-radius:14px;padding:8px 12px;font-size:21px;line-height:1.25}
+.rules b{display:block;font-size:15px;color:#ff8fc0}
+.rar{display:flex;justify-content:center;gap:8px;margin-bottom:18px}
+.rar div{border-radius:10px;padding:6px 12px;font-size:18px;line-height:1.2;background:#2a1257;border:3px solid}
+.rar i{font-style:normal;display:block;font-family:"Mochiy Pop One";font-size:22px}
+.n{border-color:#9aa4b2!important}.n i{color:#c3cad4}
+.r{border-color:#4aa3ff!important}.r i{color:#7cc0ff}
+.sr{border-color:#ffb800!important}.sr i{color:#ffd54a}
+.ssr{border-color:#ff3d9a!important;box-shadow:0 0 16px #ff3d9a}.ssr i{background:linear-gradient(90deg,#ff5fa8,#ffe14f,#6fe3ff,#c08bff);-webkit-background-clip:text;color:transparent}
+.tag{display:inline-block;background:#ff3d8b;padding:10px 30px;border-radius:99px;font-size:26px;box-shadow:0 0 0 4px #ffe14f,0 0 30px #ff3d8b}
+.note{margin-top:18px;font-size:22px;color:#d9cfff}
+</style></head><body>
+<div id="bg"></div><div class="shadeL"></div>
+<div class="crowd" id="crowd"></div>
+<div class="girl" id="girl"></div>
+<div class="shout">結婚してください！！！</div>
+<div class="panel"></div>
+<div class="c">
+  <div class="sub">ある朝、世界で女の子が私ひとりになった。</div>
+  <h1>理想の<span>彼氏</span><br>スロット</h1>
+  <div class="rules">
+    <div><b>ROUND 1</b>見た目</div>
+    <div><b>ROUND 2</b>職業</div>
+    <div><b>ROUND 3</b>性格</div>
+  </div>
+  <div class="rar">
+    <div class="n"><i>N</i>無職</div>
+    <div class="r"><i>R</i>宇宙飛行士</div>
+    <div class="sr"><i>SR</i>石油王</div>
+    <div class="ssr"><i>SSR</i>人外級の美形</div>
+  </div>
+  <div class="tag">押し寄せる求婚者から、運命の彼を選べ</div>
+  <div class="note">1プレイ約40秒 ／ ブラウザですぐ遊べる</div>
+</div>
+<script src="../js/data.js"></script><script src="../js/art.js"></script>
+<script>
+document.getElementById('bg').innerHTML=ART.crossingSVG();
+document.getElementById('girl').innerHTML=ART.girlSVG();
+// シルエットの求婚者を奥から手前へ並べる（[x, y, 幅]）
+const spots=[[40,250,70],[110,235,64],[420,240,66],[490,255,70],[230,225,58],[330,228,60],
+ [-20,300,120],[480,300,120],[60,330,150],[390,330,150],[-60,380,200],[460,380,200]];
+const crowd=document.getElementById('crowd');let html='';
+for(const [x,y,w] of spots){html+=ART.boySVG({}).replace('<svg ','<svg style="left:'+x+'px;top:'+y+'px;width:'+w+'px;height:'+(w*1.5)+'px;filter:drop-shadow(0 0 2px #ff8fc0) drop-shadow(0 0 10px rgba(255,61,139,.7))" ');}
+crowd.innerHTML=html;
+// ？マーク
+for(const [x,y,s] of [[95,215,40],[455,222,40],[30,350,56],[520,345,56],[180,290,34],[380,292,34]]){
+  const d=document.createElement('div');d.className='q';d.textContent='？';d.style.cssText='left:'+x+'px;top:'+y+'px;font-size:'+s+'px';document.body.appendChild(d);}
+</script></body></html>
