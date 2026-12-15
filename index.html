@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>理想の彼氏スロット</title>
+<meta name="description" content="世界で女の子が私ひとりになった。スクランブル交差点に押し寄せる求婚者から、運命の彼を3回で選ぶゲーム。">
+<meta name="theme-color" content="#1b0f3a">
+
+<!-- OGP（公開URLが決まったら https://example.com/ を書き換える） -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="理想の彼氏スロット">
+<meta property="og:description" content="世界で女の子が私ひとりになった。押し寄せる求婚者から、運命の彼を選べ。">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=15">
+</head>
+<body>
+<div id="app">
+  <div id="bg"></div>
+  <button id="soundBtn" class="sound-btn" aria-label="音のオン・オフ">🔊</button>
+
+  <!-- タイトル -->
+  <section id="title" class="screen active">
+    <div class="title-logo">
+      <div class="logo-sub">世界でひとりの女の子の</div>
+      <h1>理想の<span>彼氏</span><br>スロット</h1>
+    </div>
+    <div class="title-girl" id="titleGirl"></div>
+    <button class="btn btn-main" id="startBtn">スタート</button>
+    <p class="howto">交差点に押し寄せる求婚者をタップ！<br>「見た目」「職業」「性格」を3回選んで<br>運命の彼を決めよう</p>
+  </section>
+
+  <!-- オープニング -->
+  <section id="intro" class="screen">
+    <div class="intro-crowd" id="introCrowd"></div>
+    <div class="intro-girl" id="introGirl"></div>
+    <div class="intro-text" id="introText"></div>
+    <div class="skip">タップでスキップ</div>
+  </section>
+
+  <!-- ゲーム -->
+  <section id="game" class="screen">
+    <div class="slot">
+      <div class="slot-head">運命の彼スロット</div>
+      <div class="reels">
+        <div class="reel" data-i="0"><div class="reel-label">見た目</div><div class="reel-win"><span>？</span></div></div>
+        <div class="reel" data-i="1"><div class="reel-label">職業</div><div class="reel-win"><span>？</span></div></div>
+        <div class="reel" data-i="2"><div class="reel-label">性格</div><div class="reel-win"><span>？</span></div></div>
+      </div>
+      <div class="timer"><div class="timer-bar" id="timerBar"></div></div>
+    </div>
+    <div class="field" id="field"></div>
+    <div class="banner" id="banner"></div>
+    <div class="toast" id="toast"></div>
+    <div class="kakutei" id="kakutei"><div class="k-rays"></div><div class="k-text" id="kakuteiText"></div></div>
+    <div class="cutin" id="cutin"></div>
+    <div class="promo" id="promo"><div class="p-hearts"></div><div class="p-text" id="promoText"></div></div>
+    <div class="fever-label">FEVER</div>
+  </section>
+
+  <!-- 彼の登場 -->
+  <section id="reveal" class="screen">
+    <div class="spot"></div>
+    <div class="reveal-label">運命の彼が、現れた――</div>
+    <div class="reveal-boy" id="revealBoy"></div>
+    <div class="reveal-bubble" id="revealBubble"></div>
+    <div class="reveal-stamp" id="revealStamp">婚約成立<small>※拒否権はありません</small></div>
+    <div class="steal-text" id="stealText">ちょっと<br>待ったーー！！</div>
+  </section>
+
+  <!-- 結果 -->
+  <section id="result" class="screen">
+    <div class="result-scroll">
+      <div class="result-head" id="resultHead">あなたの運命の彼</div>
+      <div class="card" id="card"></div>
+      <div class="result-btns">
+        <button class="btn btn-x" id="shareBtn"><b>𝕏</b> で結果をポストする</button>
+        <button class="btn btn-sub" id="saveBtn">画像を保存</button>
+        <button class="btn btn-main" id="againBtn">もう一度</button>
+        <button class="btn btn-link" id="toTitleBtn">タイトルへ</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="js/data.js?v=15"></script>
+<script src="js/art.js?v=15"></script>
+<script src="js/sound.js?v=15"></script>
+<script src="js/game.js?v=15"></script>
+</body>
+</html>

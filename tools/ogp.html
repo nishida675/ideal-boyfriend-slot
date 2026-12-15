@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<!-- OGP画像（ogp.png, 1200x630）を作るためのページ。ブラウザで1200x630で開いてスクリーンショットを撮る。 -->
+<html lang="ja"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=M+PLUS+Rounded+1c:wght@800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:1200px;height:630px;overflow:hidden;position:relative;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;color:#fff}
+#bg,#bg svg{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,8,50,.2),rgba(20,8,50,.75) 45%,rgba(20,8,50,.75) 55%,rgba(20,8,50,.2))}
+.boys{position:absolute;bottom:-20px;display:flex;gap:0}
+.boys svg{width:200px;height:300px}
+.L{left:-10px}.R{right:-10px}
+.c{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);text-align:center;width:640px}
+.sub{font-size:30px;color:#ff8fc0;text-shadow:0 0 14px #ff3d8b}
+h1{font-family:"Mochiy Pop One";font-weight:400;font-size:88px;line-height:1.1;transform:rotate(-4deg);margin:10px 0 24px;
+ text-shadow:0 0 8px #fff,0 0 24px #ff3d8b,0 0 48px #ff3d8b,6px 6px 0 #2a1257}
+h1 span{color:#ffe14f;text-shadow:0 0 8px #fff,0 0 24px #ffb800,6px 6px 0 #2a1257}
+.tag{display:inline-block;background:#ff3d8b;padding:10px 30px;border-radius:99px;font-size:30px;box-shadow:0 0 0 4px #ffe14f}
+</style></head><body>
+<div id="bg"></div><div class="shade"></div>
+<div class="boys L" id="L"></div><div class="boys R" id="R"></div>
+<div class="c"><div class="sub">世界でひとりの女の子の</div><h1>理想の<span>彼氏</span><br>スロット</h1><div class="tag">押し寄せる求婚者から、運命の彼を選べ</div></div>
+<script src="../js/data.js"></script><script src="../js/art.js"></script>
+<script>
+document.getElementById('bg').innerHTML=ART.crossingSVG().replace('viewBox="0 0 400 700"','viewBox="0 70 400 230"');
+document.getElementById('L').innerHTML=ART.boySVG({look:'prince',job:'oilking',trait:'ichizu'})+ART.boySVG({look:'gorilla',job:'fireman',trait:'muscle'});
+document.getElementById('R').innerHTML=ART.boySVG({look:'yankee',job:'ramen',trait:'curry'})+ART.boySVG({look:'elf',job:'ceo',trait:'world'});
+</script></body></html>
